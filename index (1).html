@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe Code</title>
+<meta name="description" content="My vibe-coded projects and the code behind them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b09; --bg2:#101a15; --ink:#e9efe9; --dim:#2c3832; --faint:#3a4740; --mid:#7d8b83; --sage:#a9c9b4;
+    --font:"Outfit","Avenir Next","Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{
+    font-family:var(--font);color:var(--ink);background:var(--bg);min-height:100vh;
+    background-image:radial-gradient(900px 600px at 15% 10%,var(--bg2),transparent 70%),radial-gradient(700px 500px at 90% 90%,#0e1712,transparent 70%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:1280px;margin:0 auto;padding:56px 48px 96px;display:grid;grid-template-columns:minmax(300px,390px) 1fr;gap:96px;align-items:start}
+  .label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);display:flex;justify-content:space-between;align-items:center}
+  .label i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sage);margin-right:10px;box-shadow:0 0 10px var(--sage)}
+
+  /* left: sticky profile */
+  .side{position:sticky;top:56px;display:grid;gap:28px}
+  .cover{aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eef0ea;box-shadow:0 30px 60px -20px #000c}
+  .cover svg{width:100%;height:100%;display:block}
+  .side h1{font-size:34px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+  .side .sub{margin-top:14px;font-size:17px;color:#cfd8d1}
+  .side .small{margin-top:6px;font-size:13px;color:var(--mid)}
+  .links{display:flex;gap:10px;flex-wrap:wrap}
+  .links a{font-size:13px;padding:8px 16px;border-radius:99px;border:1px solid var(--dim);color:var(--mid);text-decoration:none;transition:.2s}
+  .links a:hover{color:var(--ink);border-color:var(--mid)}
+  .links a.main{background:var(--ink);border-color:var(--ink);color:#0b100d}
+
+  /* right: projects */
+  .main{padding-top:24px;display:grid;gap:36px}
+  .list{display:grid}
+  .item{padding:6px 0}
+  .head{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;cursor:pointer;
+    font-size:clamp(26px,3.2vw,42px);font-weight:600;letter-spacing:-.015em;line-height:1.15;padding:10px 0;
+    color:var(--faint);transition:color .4s}
+  .head:hover{color:#5d6d64}
+  .item.open .head{color:var(--ink)}
+  .head:focus-visible,.links a:focus-visible,.btn:focus-visible,.go:focus-visible{outline:2px solid var(--sage);outline-offset:4px;border-radius:6px}
+  .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.22,.8,.3,1)}
+  .item.open .body{grid-template-rows:1fr}
+  .inner{overflow:hidden}
+  .desc{font-size:18px;line-height:1.5;color:#b6c2ba;max-width:62ch;padding:6px 0 18px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .tags span{font-size:12px;color:var(--mid);border:1px solid var(--dim);padding:4px 12px;border-radius:99px}
+  .code{position:relative;background:#0b120e;border:1px solid #1b2721;border-radius:10px;margin-bottom:18px}
+  .code pre{padding:20px 22px;overflow-x:auto;font:13.5px/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#cfe0d4;tab-size:2}
+  .btn{position:absolute;top:10px;right:10px;font:inherit;font-size:12px;color:var(--mid);background:#101a15;border:1px solid var(--dim);border-radius:99px;padding:5px 12px;cursor:pointer;transition:.2s}
+  .btn:hover{color:var(--ink);border-color:var(--mid)}
+  .go{display:inline-block;font-size:14px;color:var(--sage);text-decoration:none;border-bottom:1px solid #a9c9b455;padding-bottom:2px;margin:0 18px 28px 0}
+  .go:hover{border-color:var(--sage)}
+  .foot{font-size:12px;color:#4d5a53}
+
+  @media (max-width:860px){
+    .wrap{grid-template-columns:1fr;gap:40px;padding:32px 22px 72px}
+    .side{position:static}
+    .cover{max-width:320px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <div class="label"><span><i></i>Online</span><span>Open source</span></div>
+    <div class="cover" aria-hidden="true">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="400" fill="#eef0ea"/>
+        <rect x="22" y="58" width="356" height="320" fill="#7fb08f" opacity=".9"/>
+        <g fill="#0b100d" opacity=".55"><ellipse cx="200" cy="300" rx="70" ry="20"/>
+          <path d="M200 300C170 230 150 190 120 150c40 10 70 50 80 150z"/>
+          <path d="M200 300C210 220 240 170 290 140c-10 60-40 110-90 160z"/>
+          <path d="M200 300C195 210 200 160 200 110c25 40 25 120 0 190z"/></g>
+        <text x="24" y="44" font-family="Outfit,sans-serif" font-weight="700" font-size="26" fill="#0b100d" textLength="352" lengthAdjust="spacingAndGlyphs">VIBE CODE</text>
+        <text x="24" y="394" font-family="Outfit,sans-serif" font-size="13" fill="#0b100d" opacity=".6">things I made by feel</text>
+      </svg>
+    </div>
+    <div>
+      <h1 id="name">Vibe Code</h1>
+      <div class="sub" id="tagline">Projects built by feel, with the code to prove it.</div>
+      <div class="small" id="since">Based in Milton Keynes</div>
+    </div>
+    <div class="links" id="links"></div>
+    <div class="label"><span>Built with AI</span><span id="count"></span></div>
+  </aside>
+
+  <main class="main">
+    <div class="label"><span>Projects</span><span>Pick one to see the code</span></div>
+    <div class="list" id="list"></div>
+    <div class="foot">Edit the PROFILE and PROJECTS lists in index.html to make this yours.</div>
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   MAKE IT YOURS
+   1. PROFILE: your name, one line about you, your links.
+   2. PROJECTS: add one block per project. Paste your code
+      between the backticks in `code`.
+   ============================================================ */
+const PROFILE = {
+  name: "Vibe Code",
+  tagline: "Projects built by feel, with the code to prove it.",
+  note: "Based in Milton Keynes",
+  links: [
+    { text: "GitHub", url: "https://github.com/", main: true },
+    // { text: "Email", url: "mailto:you@example.com" },
+  ]
+};
+
+const PROJECTS = [
+  {
+    title: "Hello, vibe",
+    desc: "A first example project. Replace this text with what your project does and what you asked the AI to build.",
+    tags: ["JavaScript", "Example"],
+    url: "",
+    code: `// Paste your own code here
+function vibe(mood = "calm") {
+  return \`Feeling \${mood} today\`;
+}
+
+console.log(vibe());`
+  },
+  {
+    title: "Your next project",
+    desc: "Say what it does in a sentence. Mention what worked first try and what took a few goes. Link the repo or a live demo below.",
+    tags: ["Python", "Idea"],
+    url: "https://github.com/",
+    code: `# Python works here too
+def greet(name):
+    return f"Hey {name}, welcome in"
+
+print(greet("friend"))`
+  },
+  {
+    title: "Half-finished thing",
+    desc: "Unfinished projects count. Keep them here so you remember to come back.",
+    tags: ["In progress"],
+    url: "",
+    code: `<!-- HTML, CSS, anything -->
+<button class="vibe">Click me</button>`
+  }
+];
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+$("name").textContent = PROFILE.name;
+$("tagline").textContent = PROFILE.tagline;
+$("since").textContent = PROFILE.note;
+document.title = PROFILE.name;
+$("count").textContent = PROJECTS.length + (PROJECTS.length === 1 ? " project" : " projects");
+
+PROFILE.links.forEach(l => {
+  const a = document.createElement("a");
+  a.href = l.url; a.textContent = l.text; a.target = "_blank"; a.rel = "noopener";
+  if (l.main) a.className = "main";
+  $("links").appendChild(a);
+});
+
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+const items = PROJECTS.map((p, n) => {
+  const item = el("div", "item");
+  const head = el("button", "head", p.title);
+  head.setAttribute("aria-expanded", "false");
+  const body = el("div", "body"), inner = el("div", "inner");
+  inner.appendChild(el("p", "desc", p.desc));
+  if (p.tags && p.tags.length){
+    const tags = el("div", "tags");
+    p.tags.forEach(t => tags.appendChild(el("span", "", t)));
+    inner.appendChild(tags);
+  }
+  if (p.code){
+    const box = el("div", "code");
+    const pre = el("pre"), code = el("code", "", p.code);
+    pre.appendChild(code); box.appendChild(pre);
+    const copy = el("button", "btn", "Copy code");
+    copy.onclick = async () => {
+      try { await navigator.clipboard.writeText(p.code); copy.textContent = "Copied"; }
+      catch { copy.textContent = "Copy failed"; }
+      setTimeout(() => copy.textContent = "Copy code", 1500);
+    };
+    box.appendChild(copy);
+    inner.appendChild(box);
+  }
+  if (p.url){
+    const go = el("a", "go", "View project");
+    go.href = p.url; go.target = "_blank"; go.rel = "noopener";
+    inner.appendChild(go);
+  }
+  body.appendChild(inner); item.append(head, body);
+  head.onclick = () => select(n);
+  $("list").appendChild(item);
+  return item;
+});
+
+function select(n){
+  items.forEach((it, k) => {
+    it.classList.toggle("open", k === n);
+    it.firstChild.setAttribute("aria-expanded", k === n);
+  });
+}
+select(0);
+</script>
+</body>
+</html>
